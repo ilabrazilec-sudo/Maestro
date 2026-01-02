@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>EcoSmoke</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --dark:#0e0f13;
+      --accent:#e10600;
+      --bg:#f4f4f4;
+      --text:#111;
+    }
+
+    * {
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--dark);
+      color:#fff;
+      padding:20px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    nav a {
+      color:#fff;
+      text-decoration:none;
+      margin-left:20px;
+      font-size:14px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      padding:80px 40px;
+      background:linear-gradient(120deg,#0e0f13,#1b1d26);
+      color:#fff;
+      align-items:center;
+    }
+
+    .hero h1 {
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .hero p {
+      color:#ccc;
+      margin-bottom:30px;
+    }
+
+    .hero img {
+      max-width:100%;
+    }
+
+    /* ===== BUTTON ===== */
+    .btn {
+      display:inline-block;
+      background:var(--accent);
+      color:#fff;
+      padding:14px 30px;
+      text-decoration:none;
+      font-weight:700;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow:0 10px 25px rgba(225,6,0,.4);
+    }
+
+    .btn:active {
+      transform: scale(.95);
+      box-shadow:none;
+    }
+
+    /* ===== PRODUCTS ===== */
+    .products {
+      padding:70px 40px;
+      background:#fff;
+    }
+
+    .section-title {
+      font-size:32px;
+      margin-bottom:40px;
+    }
+
+    .product-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .product-card {
+      height:340px;
+      position:relative;
+      background-size:cover;
+      background-position:center;
+      color:#fff;
+      display:flex;
+      align-items:flex-end;
+      transition: transform .3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .product-card::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(
+        to top,
+        rgba(0,0,0,.85),
+        rgba(0,0,0,.3)
+      );
+    }
+
+    .product-content {
+      position:relative;
+      z-index:1;
+      padding:20px;
+      width:100%;
+      text-align:center;
+    }
+
+    /* ===== КАРТИНКИ ПРОДУКТОВ ===== */
+    .product-img {
+      display:block;
+      max-width:140px;   /* СРЕДНИЙ РАЗМЕР */
+      width:100%;
+      height:auto;
+      margin:15px auto;
+      object-fit:contain;
+    }
+
+    /* ФОНЫ */
+    .one { background-image:url("img/one.jpg"); }
+    .pro { background-image:url("img/pro.jpg"); }
+    .max { background-image:url("img/max.jpg"); }
+
+    /* ===== DISPOSABLE ===== */
+    .disposable {
+      padding:70px 40px;
+      background:#fafafa;
+    }
+
+    /* ===== FEEDBACK ===== */
+    .feedback {
+      padding:70px 40px;
+      background:#fff;
+    }
+
+    form {
+      max-width:500px;
+      display:grid;
+      gap:15px;
+    }
+
+    input, textarea {
+      padding:12px;
+      border:1px solid #ccc;
+      font-size:14px;
+    }
+
+    textarea {
+      height:120px;
+      resize:none;
+    }
+
+    button {
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      padding:14px;
+      font-weight:700;
+      cursor:pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow:0 10px 25px rgba(225,6,0,.4);
+    }
+
+    button:active {
+      transform: scale(.95);
+      box-shadow:none;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background:var(--dark);
+      color:#fff;
+      text-align:center;
+      padding:30px;
+    }
+
+    /* ===== ADAPTIVE ===== */
+    @media (max-width:768px) {
+      .hero {
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+      nav {
+        display:none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ECOSMOKE</div>
+  <nav>
+    <a href="#">Главная</a>
+    <a href="#">Продукты</a>
+    <a href="#">Контакты</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>EcoSmoke</h1>
+    <p>Современные электронные устройства. Минимализм и продуманный дизайн.</p>
+    <a href="#" class="btn">Подробнее</a>
+  </div>
+  <div>
+    <img src="WhatsApp Image 2026-01-02 at 12.29.05.jpeg" alt="EcoSmoke">
+  </div>
+</section>
+
+<section class="products">
+  <h2 class="section-title">Наши продукты</h2>
+
+  <div class="product-grid">
+
+    <div class="product-card one">
+      <div class="product-content">
+        <h3>EcoSmoke One</h3>
+        <img class="product-img" src="WhatsApp Image 2026-01-02 at 13.30.22.jpeg" alt="EcoSmoke One">
+        <p>Компактный формат для повседневного использования</p>
+      </div>
+    </div>
+
+    <div class="product-card pro">
+      <div class="product-content">
+        <h3>EcoSmoke Pro</h3>
+        <img class="product-img" src="WhatsApp Image 2026-01-02 at 12.52.11.jpeg" alt="EcoSmoke Pro">
+        <p>Расширенные возможности и увеличенный ресурс</p>
+      </div>
+    </div>
+
+    <div class="product-card max">
+      <div class="product-content">
+        <h3>EcoSmoke Max</h3>
+        <img class="product-img" src="WhatsApp Image 2026-01-02 at 13.16.39.jpeg" alt="EcoSmoke Max">
+        <p>Максимальная автономность и стабильность работы</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="disposable">
+  <h2 class="section-title">Одноразовые электронные сигареты</h2>
+  <p>
+    Одноразовые устройства EcoSmoke не требуют зарядки или обслуживания.
+    Готовы к использованию сразу после распаковки и рассчитаны на определённое количество затяжек.
+  </p>
+</section>
+
+<section class="feedback">
+  <h2 class="section-title">Обратная связь</h2>
+  <form>
+    <input type="text" placeholder="Имя" required>
+    <input type="email" placeholder="Email" required>
+    <textarea placeholder="Сообщение"></textarea>
+    <button type="submit">Отправить</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 EcoSmoke. Все права защищены.
+</footer>
+
+</body>
+</html>
